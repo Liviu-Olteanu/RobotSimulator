@@ -1,0 +1,296 @@
+:root {
+  --color-full: #1d9e75;
+  --color-mid: #bc781c;
+  --color-danger: #e24b4a;
+  --color-charging: #378add;
+  --color-stopped: #7c7c7c;
+  --color-ready: #f5f5f5;
+  --btn-border-color: #ebc9c9;
+  --banner-text-danger: #ab3f3f;
+  --banner-text-warning: #926123;
+
+  --bg-main: #faf9f5;
+  --bg-card: #f5f4ed;
+  --bg-banner-warning: #faeeda;
+  --bg-banner-danger: #fcebeb;
+  --text-main: #000000;
+}
+
+* {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+}
+
+.banner {
+  display: none;
+  border-radius: 0.625rem;
+  border: 1px solid #e0e0e0;
+}
+.banner__temperature,
+.banner__battery {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.banner--warning {
+  background-color: var(--bg-banner-warning);
+}
+
+.banner--danger {
+  background-color: var(--bg-banner-danger);
+}
+
+.banner__battery-text,
+.banner__temperature-text {
+  font-weight: 600;
+  margin: 0.5rem auto 0.5rem 0.75rem;
+}
+
+.banner__battery-text--warning {
+  color: var(--banner-text-warning);
+}
+
+.banner__battery-text--danger,
+.banner__temperature-text--danger {
+  color: var(--banner-text-danger);
+}
+
+.dashboard-container {
+  background-color: var(--bg-main);
+  margin: 0;
+  max-width: 75rem;
+  margin-inline: auto;
+  padding: 2rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header__icon {
+  width: 2.5rem;
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+  margin-bottom: 0.313rem;
+}
+
+.status-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 480px) {
+  .status-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .status-cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.status-cards h3 {
+  font-weight: normal;
+}
+
+.card {
+  padding: 1.25rem;
+  width: 100%;
+  border-radius: 0.75rem;
+  background-color: var(--bg-card);
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+.card__battery {
+  font-size: 1.875rem;
+  padding-bottom: 0.625rem;
+}
+
+.card__battery--charged {
+  color: var(--color-full);
+}
+
+.card__battery--mid {
+  color: var(--color-mid);
+}
+
+.card__battery--low {
+  color: var(--color-danger);
+}
+
+.bar {
+  width: 100%;
+  height: 0.25rem;
+  background-color: #daddd8;
+  border-radius: 0.125rem;
+}
+
+.bar__fill {
+  height: 100%;
+  border-radius: 0.125rem;
+  width: 0%;
+}
+
+.bar__fill--charged {
+  background-color: var(--color-full);
+}
+
+.bar__fill--mid {
+  background-color: var(--color-mid);
+}
+
+.bar__fill--low {
+  background-color: var(--color-danger);
+}
+
+.card__speed-value,
+.card__temperature {
+  font-size: 1.875rem;
+  font-weight: 500;
+}
+
+.card__temperature--mid {
+  color: var(--color-mid);
+}
+
+.card__temperature--high {
+  color: var(--color-danger);
+}
+
+.card__status {
+  font-weight: 500;
+  font-size: 1.125rem;
+
+  display: inline-flex;
+  align-items: center;
+}
+
+.card__status--running {
+  color: var(--color-full);
+}
+
+.card__status--stopped {
+  color: var(--color-stopped);
+}
+
+.card__status--charging {
+  color: var(--color-charging);
+}
+
+.card__status--warning {
+  color: var(--color-danger);
+}
+
+.circle {
+  height: 0.5rem;
+  width: 0.5rem;
+  margin-right: 0.4rem;
+  background-color: #555;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.circle--running {
+  background-color: var(--color-full);
+}
+
+.circle--stopped {
+  background-color: var(--color-stopped);
+}
+
+.circle--charging {
+  background-color: var(--color-charging);
+}
+
+.circle--warning {
+  background-color: var(--color-danger);
+}
+
+.chart-layout {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .chart-layout {
+    flex-direction: row;
+  }
+}
+.chart-layout p {
+  margin-top: 0.2rem;
+}
+
+.chart-card {
+  padding: 1.125rem;
+  width: 100%;
+  border-radius: 0.75rem;
+  background-color: white;
+  border: 1px solid #eaeaea;
+}
+
+.control-panel {
+  margin-top: 1.5rem;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.625rem;
+  padding: 1.25rem;
+}
+
+.control-panel h4 {
+  font-weight: normal;
+  margin-left: 0.3rem;
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.control-panel__state-text {
+  margin-left: 0.5rem;
+  display: inline-block;
+}
+
+@media (max-width: 480px) {
+  .control-panel__state-text {
+    display: block;
+    margin-left: 0;
+    margin-top: 1rem;
+  }
+}
+
+.btn {
+  margin: auto 0.2rem auto 0.2rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--btn-border-color);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+}
+
+.btn--stop {
+  background-color: var(--color-danger);
+}
+
+.btn--start {
+  background-color: var(--color-full);
+}
+
+.btn--ready {
+  background-color: var(--color-ready);
+}
+
+.btn--charging {
+  background-color: var(--color-charging);
+}

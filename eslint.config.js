@@ -1,6 +1,7 @@
 import globals from "globals";
 import js from "@eslint/js";
 import pluginVue from "eslint-plugin-vue";
+import eslintConfigPrettier from "eslint-config-prettier";
 
 export default [
   js.configs.recommended,
@@ -46,6 +47,13 @@ export default [
   },
   ...pluginVue.configs["flat/recommended"],
   {
+    rules: {
+      "vue/max-attributes-per-line": ["warn", { singleline: { max: 3 } }],
+      "vue/singleline-html-element-content-newline": "off",
+    },
+  },
+  {
     ignores: ["client/dist/**"],
   },
+  eslintConfigPrettier,
 ];
